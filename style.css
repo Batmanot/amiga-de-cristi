@@ -1,0 +1,232 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primario: #fff;
+    --fondo: #ffe3e3;
+    --fondo-sobre: #ffe3ed;
+    --solapa-sobre: #ffcdcd;
+    --cuerpo-sobre: #ffc1d1;
+    --sombra: rgba(0, 0, 0, 0.2);
+    --texto: #003049;
+    --corazon: #ff477e;
+}
+
+body {
+    background: var(--fondo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+h1 {
+    font-family: "Marck Script", serif;
+    text-align: center;
+    font-size: clamp(30px, 8vw, 60px);
+    margin-bottom: 30px;
+    color: #444;  
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    justify-content: center;
+}
+
+.envoltura-sobre {
+    position: relative;
+    width: 100%;
+    background-color: var(--fondo-sobre);
+    box-shadow: 0 0 40px var(--sombra);
+    border-radius: 15px;
+}
+
+.sobre {
+    position: relative;
+    width: 100%;
+    height: 250px;
+}
+
+.sobre::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    border-top: 130px solid var(--solapa-sobre);
+    border-right: 200px solid transparent;
+    border-left: 200px solid transparent;
+    transform-origin: top;
+    transition: 0.5s ease-in-out 0.7s;
+    border-radius: 10px;
+}
+
+.solapa-derecha {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    clip-path: polygon(100% 0, 0 100%, 100% 100%);
+    background-color: var(--cuerpo-sobre);
+    z-index: 2;
+}
+
+.solapa-izquierda {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+    background-color: var(--cuerpo-sobre);
+    z-index: 2;
+}
+
+.carta {
+    position: absolute;
+    bottom: 0;
+    left: 5%;
+    width: 90%;
+    height: 100%;
+    background-color: var(--primario);
+    text-align: center;
+    box-shadow: 0 0 5px var(--sombra);
+    padding: 15px;
+    border-radius: 10px;
+    transition: transform 0.5s ease-in-out;
+}
+
+.contenido {
+    font-family: "Gill Sans", Calibri, sans-serif;
+    color: var(--texto);
+    text-align: left;
+    font-size: 13px;
+    border: 3px dotted var(--texto);
+    padding: 10px;
+    height: 100%;
+    line-height: 16px;
+    overflow-y: auto;
+}
+
+.corazon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    background-color: var(--corazon);
+    transform: translate(-50%,0) rotate(45deg);
+    transition: transform 0.5s ease-in-out 1s;
+    z-index: 999;
+    cursor: pointer;
+}
+
+.corazon::before, .corazon::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-color: var(--corazon);
+    border-radius: 100%;
+}
+
+.corazon::before { top: -15px; }
+.corazon::after { right: 15px; }
+
+/* Estados de animación */
+.abierto .sobre::before {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.abierto .corazon {
+    transform: rotate(90deg);
+    transition-delay: 0.4s;
+}
+
+.carta.mostrar-carta, .carta.cerrando-carta {
+    transform: translateY(-220px);
+}
+
+.carta.abierta {
+    z-index: 10000;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--cuerpo-sobre); border-radius: 10px; }
+
+@media screen and (max-width: 450px) {
+    .sobre::before {
+        border-right-width: 45vw;
+        border-left-width: 45vw;
+    }
+}
+
+/* Ajustes generales para el cuerpo */
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    overflow-x: hidden; /* Evita que las fotos causen scroll horizontal */
+}
+
+/* Contenedor de arriba */
+.fotos-superiores {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+/* Estilo para las fotos tipo polaroid */
+.img-polaroid {
+    width: 120px; /* Tamaño ideal para móvil */
+    height: 150px;
+    object-fit: cover;
+    border: 5px solid white;
+    border-bottom: 15px solid white; /* Efecto Polaroid */
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transform: rotate(-3deg); /* Un toque de inclinación */
+}
+
+.img-polaroid:nth-child(2) {
+    transform: rotate(3deg); /* Inclinación opuesta */
+}
+
+/* Contenedor de abajo */
+.foto-inferior {
+    margin-top: 30px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.img-polaroid-grande {
+    width: 220px;
+    height: auto;
+    border: 8px solid white;
+    border-bottom: 25px solid white;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Asegurar que el título no se pegue a las fotos */
+h1 {
+    margin: 20px 0;
+    text-align: center;
+    font-family: 'Marck Script', cursive;
+}
